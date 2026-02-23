@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation Showcase - CPANHS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .showcase-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .showcase-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .showcase-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .animation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .animation-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .animation-box:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transform: translateY(-5px);
+        }
+
+        .animation-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .animation-box p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Demo Animations */
+        .demo-fadeIn {
+            animation: fadeIn 1s ease-out;
+        }
+
+        .demo-slideUp {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .demo-slideDown {
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .demo-slideLeft {
+            animation: slideLeft 0.8s ease-out;
+        }
+
+        .demo-slideRight {
+            animation: slideRight 0.8s ease-out;
+        }
+
+        .demo-zoomIn {
+            animation: zoomIn 0.8s ease-out;
+        }
+
+        .demo-bounce {
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        .demo-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .demo-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .demo-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .demo-rotate {
+            animation: rotate 2s linear infinite;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        .code-block code {
+            color: #f8f8f2;
+        }
+
+        .highlight {
+            background: #ffeb3b;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            color: #333;
+        }
+
+        .tips {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .tips strong {
+            color: #1976d2;
+        }
+
+        button.demo-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        button.demo-button:hover {
+            background: var(--hover-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .scroll-demo {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0,100,0,0.1), rgba(255,215,0,0.1));
+            border-radius: 8px;
+            margin: 1rem 0;
+            opacity: 0;
+        }
+
+        .scroll-demo.visible {
+            animation: slideUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-container">
+                    <img src="images/cpanhslogo.png" alt="CPANHS Logo" class="school-logo">
+                    <h1>Animation Showcase</h1>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">← Back Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="showcase-container">
+        <h2 style="color: var(--primary-color); text-align: center; animation: slideUp 0.8s ease-out;">
+            🎨 CPANHS Animation Showcase
+        </h2>
+        <p style="text-align: center; color: #666; animation: slideUp 0.8s ease-out 0.2s both;">
+            Click on any animation box to see it in action!
+        </p>
+
+        <!-- Fade In Section -->
+        <section class="showcase-section" style="animation: slideUp 0.8s ease-out 0.3s both;">
+            <h2>Fade Animations</h2>
+            <div class="animation-grid">
+                <div class="animation-box" onclick="replayAnimation(this, 'fadeIn')">
+                    <h4>Fade In</h4>
+                    <p style="animation: fadeIn 1s ease-out;">Smooth opacity change</p>
+                    <button class="demo-button">Click to Demo</button>
+                </div>
+            </div>
+            <div class="code-block">
+                <code>
+@keyframes fadeIn {<br/>
+&nbsp;&nbsp;from { opacity: 0; }<br/>
+&nbsp;&nbsp;to { opacity: 1; }<br/>
+}<br/>
+<br/>
+.element {<br/>
+&nbsp;&nbsp;animation: <span class="highlight">fadeIn 0.8s ease-out</span>;<br/>
+}
+                </code>
+            </div>
+        </section>
+
+        <!-- Slide Animations Section -->
+        <section class="showcase-section" style="animation: slideUp 0.8s ease-out 0.4s both;">
+            <h2>Slide Animations</h2>
+            <div class="animation-grid">
+                <div class="animation-box" onclick="replayAnimation(this, 'slideUp')">
+                    <h4>Slide Up</h4>
+                    <p>Elements slide from bottom</p>
+                    <button class="demo-button">Click to Demo</button>
+                </div>
+                <div class="animation-box" onclick="replayAnimation(this, 'slideDown')">
+                    <h4>Slide Down</h4>
+                    <p>Elements slide from top</p>
+                    <button class="demo-button">Click to Demo</button>
+                </div>
+                <div class="animation-box" onclick="replayAnimation(this, 'slideLeft')">
+                    <h4>Slide Left</h4>
+                    <p>Elements slide from right</p>
+                    <button class="demo-button">Click to Demo</button>
+                </div>
+                <div class="animation-box" onclick="replayAnimation(this, 'slideRight')">
+                    <h4>Slide Right</h4>
+                    <p>Elements slide from left</p>
+                    <button class="demo-button">Click to Demo</button>
+                </div>
+            </div>
+            <div class="tips">
+                <strong>💡 Tip:</strong> Use slide animations for content that should "enter" the page
+            </div>
+        </section>
+
+        <!-- Zoom Animations Section -->
+        <section class="showcase-section" style="animation: slideUp 0.8s ease-out 0.5s both;">
+            <h2>Zoom Animations</h2>
+            <div class="animation-grid">
+                <div class="animation-box" onclick="replayAnimation(this, 'zoomIn')">
+                    <h4>Zoom In</h4>
+                    <p>Elements scale up and fade</p>
+                    <button class="demo-button">Click to Demo</button>
+                </div>
+            </div>
+            <div class="code-block">
+                <code>
+@keyframes zoomIn {<br/>
+&nbsp;&nbsp;from {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;opacity: 0;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;transform: <span class="highlight">scale(0.95)</span>;<br/>
+&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;to {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;opacity: 1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;transform: scale(1);<br/>
+&nbsp;&nbsp;}<br/>
+}
+                </code>
+            </div>
+        </section>
+
+        <!-- Continuous Animations Section -->
+        <section class="showcase-section" style="animation: slideUp 0.8s ease-out 0.6s both;">
+            <h2>Continuous Animations</h2>
+            <div class="animation-grid">
+                <div class="animation-box">
+                    <h4 class="demo-bounce">🎾 Bounce</h4>
+                    <p>Bouncing motion</p>
+                </div>
+                <div class="animation-box">
+                    <h4 class="demo-float">✨ Float</h4>
+                    <p>Floating up and down</p>
+                </div>
+                <div class="animation-box">
+                    <h4 class="demo-pulse" style="color: var(--secondary-color);">💛 Pulse</h4>
+                    <p>Expanding glow effect</p>
+                </div>
+                <div class="animation-box">
+                    <h4 class="demo-glow">🌟 Glow</h4>
+                    <p>Text shadow glow</p>
+                </div>
+                <div class="animation-box">
+                    <h4 class="demo-rotate">🔄 Rotate</h4>
+                    <p>Continuous rotation</p>
+                </div>
+            </div>
+            <div class="tips">
+                <strong>💡 Tip:</strong> Add <span class="highlight">infinite</span> to make animations loop forever
+            </div>
+        </section>
+
+        <!-- Scroll Animation Section -->
+        <section class="showcase-section" style="animation: slideUp 0.8s ease-out 0.7s both;">
+            <h2>Scroll Animations</h2>
+            <p>Scroll down to see these elements animate when they come into view!</p>
+            <div class="scroll-demo">
+                <h3 style="color: var(--primary-color);">📌 I'll animate when visible</h3>
+            </div>
+            <div class="scroll-demo">
+                <h3 style="color: var(--primary-color);">📌 So will I!</h3>
+            </div>
+            <div class="scroll-demo">
+                <h3 style="color: var(--primary-color);">📌 And me too!</h3>
+            </div>
+            <div class="tips">
+                <strong>💡 Tip:</strong> Uses Intersection Observer API to detect when elements are visible
+            </div>
+        </section>
+
+        <!-- How to Use Section -->
+        <section class="showcase-section" style="animation: slideUp 0.8s ease-out 0.8s both;">
+            <h2>How to Use Custom Animations</h2>
+            
+            <h3>Method 1: Using CSS Classes</h3>
+            <div class="code-block">
+                <code>
+&lt;div class="highlight-card"&gt;<br/>
+&nbsp;&nbsp;This will animate automatically!<br/>
+&lt;/div&gt;
+                </code>
+            </div>
+
+            <h3>Method 2: Using Utility Classes</h3>
+            <div class="code-block">
+                <code>
+&lt;section class="scroll-slide-up"&gt;<br/>
+&nbsp;&nbsp;This animates on scroll<br/>
+&lt;/section&gt;
+                </code>
+            </div>
+
+            <h3>Method 3: Custom Animations</h3>
+            <div class="code-block">
+                <code>
+.my-custom-element {<br/>
+&nbsp;&nbsp;animation: <span class="highlight">slideUp 0.8s ease-out</span>;<br/>
+}
+                </code>
+            </div>
+
+            <h3>Available Animations</h3>
+            <ul style="columns: 2; gap: 2rem;">
+                <li>fadeIn</li>
+                <li>slideUp</li>
+                <li>slideDown</li>
+                <li>slideLeft</li>
+                <li>slideRight</li>
+                <li>zoomIn</li>
+                <li>bounce</li>
+                <li>pulse</li>
+                <li>glow</li>
+                <li>float</li>
+                <li>shimmer</li>
+                <li>rotate</li>
+                <li>gradientShift</li>
+                <li>heartbeat</li>
+            </ul>
+        </section>
+
+        <!-- Best Practices Section -->
+        <section class="showcase-section" style="animation: slideUp 0.8s ease-out 0.9s both;">
+            <h2>Best Practices</h2>
+            
+            <h3>✅ Do's</h3>
+            <ul>
+                <li>Keep animations under 1 second for UI interactions</li>
+                <li>Use animations to draw attention to important elements</li>
+                <li>Respect user's prefers-reduced-motion setting</li>
+                <li>Test on mobile devices for performance</li>
+                <li>Use CSS animations instead of JavaScript when possible</li>
+                <li>Keep animations non-essential to content</li>
+            </ul>
+
+            <h3>❌ Don'ts</h3>
+            <ul>
+                <li>Don't use too many animations on one page</li>
+                <li>Don't make animations longer than necessary</li>
+                <li>Don't use animations that cause content to shift</li>
+                <li>Don't animate elements unnecessarily</li>
+                <li>Don't use animations that distract from content</li>
+                <li>Don't forget about accessibility</li>
+            </ul>
+        </section>
+
+        <!-- Performance Section -->
+        <section class="showcase-section" style="animation: slideUp 0.8s ease-out 1s both;">
+            <h2>Performance Tips</h2>
+            
+            <h3>Animation Properties</h3>
+            <p>Best for performance (GPU accelerated):</p>
+            <ul>
+                <li><span class="highlight">transform</span> - Move, rotate, scale elements</li>
+                <li><span class="highlight">opacity</span> - Change transparency</li>
+            </ul>
+
+            <p>Avoid (CPU intensive):</p>
+            <ul>
+                <li>left, right, top, bottom - Position changes</li>
+                <li>width, height - Size changes</li>
+                <li>box-shadow - Complex calculations</li>
+            </ul>
+
+            <h3>Performance Optimization</h3>
+            <div class="code-block">
+                <code>
+/* Use transform instead of left/top */<br/>
+.good {<br/>
+&nbsp;&nbsp;animation: slide 0.6s ease-out;<br/>
+}<br/>
+<br/>
+@keyframes slide {<br/>
+&nbsp;&nbsp;from { <span class="highlight">transform: translateX(-50px)</span>; }<br/>
+&nbsp;&nbsp;to { transform: translateX(0); }<br/>
+}
+                </code>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section class="showcase-section" style="animation: slideUp 0.8s ease-out 1.1s both;">
+            <h2>Resources & Documentation</h2>
+            
+            <h3>📚 Files in Your Project</h3>
+            <ul>
+                <li><strong>css/animations.css</strong> - All animation definitions</li>
+                <li><strong>js/animations.js</strong> - Interactive animation controller</li>
+                <li><strong>ANIMATIONS_GUIDE.md</strong> - Detailed documentation</li>
+                <li><strong>ENHANCEMENT_SUMMARY.md</strong> - Quick overview</li>
+            </ul>
+
+            <h3>🔗 External Resources</h3>
+            <ul>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations" target="_blank">MDN: CSS Animations</a></li>
+                <li><a href="https://css-tricks.com/almanac/properties/a/animation/" target="_blank">CSS Tricks: Animations</a></li>
+                <li><a href="https://caniuse.com/css-animation" target="_blank">Can I Use: CSS Animations</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 CPANHS. All rights reserved. Made with ✨ animations</p>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script>
+        // Animation demo function
+        function replayAnimation(element, animationName) {
+            const box = element;
+            const p = box.querySelector('p');
+            
+            // Remove animation
+            p.style.animation = 'none';
+            
+            // Trigger reflow to restart animation
+            void p.offsetWidth;
+            
+            // Add animation back
+            p.style.animation = `${animationName} 0.8s ease-out`;
+        }
+
+        // Scroll animation observer
+        document.addEventListener('DOMContentLoaded', () => {
+            const scrollDemos = document.querySelectorAll('.scroll-demo');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            scrollDemos.forEach(demo => observer.observe(demo));
+        });
+    </script>
+</body>
+</html>

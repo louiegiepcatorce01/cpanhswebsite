@@ -3,15 +3,21 @@ document.addEventListener('DOMContentLoaded', function() {
     const header = document.querySelector('header');
     const scrollThreshold = 100;
 
-    // Smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
+    // Modular Navigation Handler
+    function setupNavigation() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    console.debug('Navigation: Smooth scroll to', this.getAttribute('href'));
+                } else {
+                    console.warn('Navigation: Target not found for', this.getAttribute('href'));
+                }
             });
         });
-    });
+    }
 
     // Add scroll effect for header
     window.addEventListener('scroll', () => {
@@ -71,4 +77,7 @@ document.addEventListener('DOMContentLoaded', function() {
             item.classList.toggle('active');
         });
     });
+
+    // Initialize navigation
+    setupNavigation();
 });

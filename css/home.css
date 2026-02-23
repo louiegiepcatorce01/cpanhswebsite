@@ -8,6 +8,7 @@
     background-image: url('../images/school-bg.jpg');
     background-size: cover;
     background-position: center;
+    background-attachment: fixed;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -19,50 +20,42 @@
     right: 0;
 }
 
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 100, 0, 0.3);
+    z-index: 1;
+}
+
 .hero-content {
     position: relative;
     z-index: 2;
-    padding: 2rem;
-    background-color: rgba(255, 255, 150, 0.2); /* Faint yellow */
-    border-radius: 10px;
-    backdrop-filter: blur(5px);
-    box-shadow: 0 0 20px rgba(0, 100, 0, 0.2); /* Subtle green shadow */
-    max-width: 80%;
-    margin: 0 auto;
+    padding: 3rem 2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .hero h2 {
-    font-size: 3.5rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
     margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    color: var(--secondary-color); /* Yellow text */
+    color: var(--secondary-color);
+    font-weight: 700;
+    line-height: 1.3;
 }
 
 .hero p {
-    font-size: 1.5rem;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    font-size: clamp(1rem, 2vw, 1.5rem);
     color: white;
-}
-
-.hero-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 40%;
-    background: linear-gradient(to bottom, 
-        rgba(0, 0, 0, 0),
-        rgba(0, 100, 0, 0.8) 70%,
-        var(--primary-color) 100%
-    );
+    font-weight: 500;
+    letter-spacing: 0.5px;
 }
 
 /* Image Collage Section */
 #image-collage {
-    padding: 0;
-    margin-top: -2rem;
-    position: relative;
-    z-index: 1;
+    padding: 2rem;
     background-color: var(--primary-color);
 }
 
@@ -70,7 +63,6 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
-    padding: 2rem;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -79,7 +71,7 @@
     position: relative;
     overflow: hidden;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     aspect-ratio: 1;
 }
 
@@ -91,7 +83,80 @@
 }
 
 .collage-item:hover img {
-    transform: scale(1.1);
+    transform: scale(1.05);
+}
+
+/* Highlights Section */
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.highlight-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-top: 4px solid var(--primary-color);
+}
+
+.highlight-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.highlight-card p {
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Quick Links Section */
+.quick-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.quick-link {
+    background: linear-gradient(135deg, #006400, #008000);
+    color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 100, 0, 0.2);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.quick-link h3 {
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.quick-link p {
+    color: white;
+    opacity: 0.9;
+}
+
+/* Section Styling */
+section {
+    padding: 3rem 2rem;
+}
+
+section h2 {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: 700;
 }
 
 /* Responsive Design */
@@ -99,24 +164,67 @@
     .collage-container {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .highlights-grid,
+    .quick-links-grid {
+        gap: 1.5rem;
+    }
 }
 
 @media (max-width: 768px) {
+    .hero {
+        height: 40vh;
+    }
+
     .hero h2 {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
     }
 
     .hero p {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .highlight-card,
+    .quick-link {
+        padding: 1.5rem;
     }
 }
 
 @media (max-width: 480px) {
     .collage-container {
         grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .hero {
+        height: 30vh;
     }
 
     .hero h2 {
-        font-size: 2rem;
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    section {
+        padding: 1.5rem 1rem;
+    }
+
+    section h2 {
+        font-size: 1.5rem;
+    }
+
+    .highlights-grid,
+    .quick-links-grid {
+        gap: 1rem;
+        grid-template-columns: 1fr;
     }
 }
